@@ -3,7 +3,6 @@ from itertools import cycle
 TOKEN = 'ODY2NDI3NjU4MjE2ODAwMjU2.YPSZow.aTj1iERjKJM6zeqy3xtAEM_t7K0'
 import discord as d
 from discord.ext import commands, tasks
-import sys
 
 
 class HelpCommand(commands.HelpCommand):
