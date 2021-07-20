@@ -77,7 +77,10 @@ async def create_error(ctx, error):
 
 @client.command(alieses=['Clear', 'CLEAR', 'Clear'])
 async def clear(ctx, amount=1):
-    await ctx.channel.purge(limit=amount)
+    if ctx.author.guild_permissions.manage_messages:
+        await ctx.channel.purge(limit=amount + 1)
+    else:
+        await ctx.send("You don't have the permission to manage messages.")
 
 
 @client.command(aliases=['Kick', 'KICK', 'kic', 'Kic', ' kick', ' KICK', ' kic', ' Kic'])
@@ -135,16 +138,23 @@ async def unban_error(ctx, error):
     if isinstance(error, commands.MissingRequiredArgument):
         await ctx.send('Please mention a valid user')
 
-@client.command(alieses=[])
+
+@client.command()
 async def commands(ctx):
     mbed = d.Embed(
         title='Commands',
         description='Create <new channel name> - creates new channel.\n'
-        '  nuke <channel name> - deletes channel.\n'
-        '   ban <member> - bans a specified member.\n'
-        '  kick <member> - kicks a specified member.\n'
-        ' clear <amount> - deletes x amount of messages.\n'
-        ' unban <member> - unbans a specified member.'
+                    '___________________________________________\n'
+                    '  nuke <channel name> - deletes channel.\n'
+                    '___________________________________________\n'
+                    '   ban <member> - bans a specified member.\n'
+                    '___________________________________________\n'
+                    '  kick <member> - kicks a specified member.\n'
+                    '___________________________________________\n'
+                    ' clear <amount> - deletes specified amount of messages.\n'
+                    '___________________________________________\n'
+                    ' unban <member> - unbans a specified member.\n'
+                    '___________________________________________'
     )
     await ctx.send(embed=mbed)
 
