@@ -2,38 +2,20 @@ from itertools import cycle
 
 TOKEN = 'ODY2NDI3NjU4MjE2ODAwMjU2.YPSZow.aTj1iERjKJM6zeqy3xtAEM_t7K0'
 import discord as d
+import discord.ext
 from discord.ext import commands, tasks
 
-
-class HelpCommand(commands.HelpCommand):
-    def __init__(self):
-        super().__init__()
-
-    async def send_bot_help(self, mapping):
-        return await super().send_bot_help(mapping)
-
-    async def send_cog_help(self, cog):
-        return await super().send_cog_help(cog)
-
-    async def send_group_help(self, group):
-        return await super().send_group_help(group)
-
-    async def send_command_help(self, command):
-        return await super().send_command_help(command)
-
-
-client = commands.Bot(command_prefix='v!')
+client = discord.ext.commands.Bot(command_prefix='v!')
 game = cycle(['Ready for your order sir', 'Fall guys ultimate knockout', 'Lavi the king', 'Vish the legend'])
 
 
 @client.event
 async def on_ready():
     change_bot_status.start()
-    await client.change_presence(status=d.Status.dnd)
     print("I'm online sir")
 
 
-@tasks.loop(seconds=10)
+@discord.ext.tasks.loop(seconds=10)
 async def change_bot_status():
     await client.change_presence(activity=d.Game(next(game)))
 
@@ -51,7 +33,7 @@ async def nuke(ctx, channel: d.TextChannel):
 
 @nuke.error
 async def nuke_error(ctx, error):
-    if isinstance(error, commands.MissingRequiredArgument):
+    if isinstance(error, discord.ext.commands.MissingRequiredArgument):
         await ctx.send('Please mention a channel')
 
 
@@ -71,7 +53,7 @@ async def create(ctx, channelName):
 
 @create.error
 async def create_error(ctx, error):
-    if isinstance(error, commands.MissingRequiredArgument):
+    if isinstance(error, discord.ext.commands.MissingRequiredArgument):
         await ctx.send('Please mention the name of the new channel')
 
 
@@ -97,7 +79,7 @@ async def kick(ctx, member: d.Member, *, reason=None):
 
 @kick.error
 async def kick_error(ctx, error):
-    if isinstance(error, commands.MissingRequiredArgument):
+    if isinstance(error, discord.ext.commands.MissingRequiredArgument):
         await ctx.send('Please mention a valid user')
 
 
@@ -115,7 +97,7 @@ async def ban(ctx, member: d.Member, *, reason=None):
 
 @ban.error
 async def ban_error(ctx, error):
-    if isinstance(error, commands.MissingRequiredArgument):
+    if isinstance(error, discord.ext.commands.MissingRequiredArgument):
         await ctx.send('Please mention a valid user')
 
 
@@ -135,7 +117,7 @@ async def unban(ctx, user: d.User):
 
 @unban.error
 async def unban_error(ctx, error):
-    if isinstance(error, commands.MissingRequiredArgument):
+    if isinstance(error, discord.ext.commands.MissingRequiredArgument):
         await ctx.send('Please mention a valid user')
 
 
