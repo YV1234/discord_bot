@@ -13,30 +13,35 @@ client = commands.Bot(command_prefix='!')
 
 @client.command()
 async def טפסים(message):
-    Questions = ['**בן כמה אתה?**', '**מה השם שלך בדיסקורד?(עם הקידומת)**',
-                 '**אם אתה רואה שתי אנשים רבים בשרת מה אתה עושה?**',
-                 '**אם אתה רואה מישהו עם רול יותר גבוה ממך מה אתה עושה?**', '**למה מגיע לך להיות בצוות?**']
-    descrip = ''
-    counter = 0
-    counter_2 = 0
-    for question in Questions:
-        await message.author.send(question)
+    print(message.channel.id)
+    if message.channel.id == 858756142912765992:
+        Questions = ['**בן כמה אתה?**', '**מה השם שלך בדיסקורד?(עם הקידומת)**',
+                     '**אם אתה רואה שתי אנשים רבים בשרת מה אתה עושה?**',
+                     '**אם אתה רואה מישהו עם רול יותר גבוה ממך מה אתה עושה?**', '**למה מגיע לך להיות בצוות?**']
+        descrip = ''
+        counter = 0
+        counter_2 = 0
+        for question in Questions:
+            await message.author.send(question)
 
-        def check(m):
-            return m.content and m.author == message.author
+            def check(m):
+                return m.content and m.author == message.author and type(m.channel) == d.DMChannel
 
-        msg = await client.wait_for('message', check=check)
-        counter += 1
-        descrip += f"{Questions[counter_2]}\n\n{str(counter)}) {msg.content}\n\n"
-        counter_2 += 1
-    await message.author.send('**סיימת למלא את הטופס ההנהלה בודקת את הטופס שלך** | ✅ ')
-    mbed = d.Embed(
-        title='טפסי קבלה לצוות',
-        colour=d.Colour.green(),
-        description=f'{descrip}',
-    )
-    channel = client.get_channel(868139353669525584)
-    await channel.send(embed=mbed)
+            msg = await client.wait_for('message', check=check)
+            counter += 1
+            descrip += f"{Questions[counter_2]}\n\n{str(counter)}) {msg.content}\n\n"
+            counter_2 += 1
+        await message.author.send('**סיימת למלא את הטופס ההנהלה בודקת את הטופס שלך** | ✅ ')
+        mbed = d.Embed(
+            title='טפסי קבלה לצוות',
+            colour=d.Colour.green(),
+            description=f'{descrip}',
+        )
+        channel = client.get_channel(868139353669525584)
+        await channel.send(embed=mbed)
+    else:
+        channel_2 = client.get_channel(858756142912765992)
+        await message.send(f"{message.author.mention} use commands only in {channel_2.mention}")
 
 
 @client.event
@@ -52,7 +57,7 @@ async def gstart(ctx, time=None, *, prize=None):
     elif prize is None:
         await ctx.send('Please include a prize for the giveaway')
     mbed = d.Embed(
-        title='New Giveaway!', description=f'{ctx.author.mention} is giving away **{prize}**!!',colour=d.Colour.blue()
+        title='New Giveaway!', description=f'{ctx.author.mention} is giving away **{prize}**!!', colour=d.Colour.blue()
     )
     time_convert = {'s': 1, 'm': 60, 'h': 3600, 'd': 86400}
     gawtime = int(time[0]) * time_convert[time[-1]]
@@ -67,4 +72,25 @@ async def gstart(ctx, time=None, *, prize=None):
     await ctx.send(f'YAYY!!! {winner.mention} has won the giveaway for **{prize}**!!')
 
 
+@client.command()
+async def h(ctx, *, reason = None):
+    if reason == None:
+        reason_embed = 'אין סיבה'
+    else:
+        reason_embed = reason
+    await ctx.send(f'{ctx.author.mention}')
+    mbed = d.Embed(
+        title= '**צריכים את עזרת הצוות!**',
+        description= f'●────────────────────────────────────●\n'
+                     f'**{ctx.author.mention} צריך את עזרת הצוות**\n'
+                     f'●────────────────────────────────────●\n'
+                     f'**{reason_embed}\n**'
+                     f'●────────────────────────────────────●\n'
+                     f'**נעדכן בהמשך**\n'
+                     f'●────────────────────────────────────●\n'
+                     f'**אנא המתן בסבלנות עד שהצוות יענה לך. אם תשתמש בפקודה זו ללא סיבה תקבל מיוט לרבע שעה.**\n'
+                     f'●────────────────────────────────────●',
+        colour=d.Colour.red()
+    )
+    await ctx.send(embed=mbed)
 client.run(TOKEN)
