@@ -8,7 +8,7 @@ from discord.ext.commands import bot
 import os
 import random
 
-TOKEN = 'ODY3NjgyMzUwODAzNDUxOTA0.YPkqKQ.ENnNbPeLy76o-MyMZXxAdDDassU'
+TOKEN = 'ODY5MjY1NTQwODkwMzgyMzQ2.YP7snw.HapU8eCjdHCILaeqxj9GGILsSA0'
 client = commands.Bot(command_prefix='-')
 
 
@@ -20,7 +20,7 @@ async def on_ready():
 @client.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandOnCooldown):
-        new_msg = f"**Slow down bro** you'll be able to use that {error.retry_after:,.2f}"
+        new_msg = f"**Slow down bro** you'll be able to use that in {error.retry_after:,.2f}"
         await ctx.channel.send(new_msg)
 
 
@@ -28,10 +28,10 @@ def exams_for_staff():
     @client.command()
     @commands.cooldown(1, 60, commands.BucketType.user)
     async def טפסים(message):
-        if message.channel.id == 858756142912765992 or message.channel.id == 868789573759684668:
+        if message.channel.id == 844112296858353682:
             Questions = ['**בן כמה אתה?**', '**מה השם שלך בדיסקורד?(עם הקידומת)**',
                          '**אם אתה רואה שתי אנשים רבים בשרת מה אתה עושה?**',
-                         '**אם אתה רואה מישהו עם רול יותר גבוה ממך מה אתה עושה?**', '**למה מגיע לך להיות בצוות?**']
+                         '**אם אתה רואה מישהו עם רול יותר גבוה ממך מנצל גישות מה אתה עושה?**', '**למה מגיע לך להיות בצוות?**']
             descrip = ''
             counter = 0
             counter_2 = 0
@@ -54,12 +54,12 @@ def exams_for_staff():
             author = message.author
             pfp = author.avatar_url
             mbed.set_thumbnail(url=pfp)
-            channel = client.get_channel(868139353669525584)
+            channel = client.get_channel(869243691062165524)
             await channel.send(embed=mbed)
             channel = client.get_channel(868789588829827092)
             await channel.send(embed=mbed)
         else:
-            channel_2 = client.get_channel(858756142912765992)
+            channel_2 = client.get_channel(844112296858353682)
             await message.send(f"{message.author.mention} use commands only in {channel_2.mention}")
 
 
@@ -130,9 +130,6 @@ def on_mention_bot():
         if client.user.mentioned_in(message) and message.mention_everyone is False:
             await message.channel.send(f"**My prefix is !**")
         await client.process_commands(message)
-class casino:
-    def __init__(self):
-        pass
 giveaway()
 exams_for_staff()
 staff_help()
