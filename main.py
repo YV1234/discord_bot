@@ -1,10 +1,10 @@
 from itertools import cycle
-
+from discord import Intents
 TOKEN = 'ODY2NDI3NjU4MjE2ODAwMjU2.YPSZow.aTj1iERjKJM6zeqy3xtAEM_t7K0'
 import discord as d
 import discord.ext
 from discord.ext import commands, tasks
-
+intents = Intents.all()
 client = discord.ext.commands.Bot(command_prefix='v!')
 game = cycle(['Ready for your order sir', 'Fall guys ultimate knockout', 'Lavi the king', 'Vish the legend'])
 
@@ -30,6 +30,10 @@ async def nuke(ctx, channel: d.TextChannel):
         await channel.delete()
         await ctx.send(embed=mbed)
 
+@client.command()
+async def command(ctx):
+    for member in ctx.guild.members:
+        print(member)
 
 @nuke.error
 async def nuke_error(ctx, error):
